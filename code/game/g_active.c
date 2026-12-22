@@ -901,6 +901,8 @@ void ClientThink_real( gentity_t *ent ) {
 
 	pm.pmove_fixed = pmove_fixed.integer;
 	pm.pmove_msec = pmove_msec.integer;
+	pm.pmove_overbounce_bug = g_overbounce.integer > 1
+		|| ( g_overbounce.integer == 1 && client->pers.pmove_overbounce );
 
 	VectorCopy( client->ps.origin, client->oldOrigin );
 

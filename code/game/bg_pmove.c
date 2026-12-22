@@ -1172,6 +1172,19 @@ static void PM_GroundTrace( void ) {
 		
 		PM_CrashLand();
 
+		// Generally `PM_SlideMove` is supposed to have clipped the velocity
+		// when we hit the ground, but it's possible that it didn't yet do that
+		// if we're just above the ground (0.25 units or less),
+		// i.e. the overbounce bug.
+		if ( !pm->pmove_overbounce_bug
+			// It should be fine to skip this check,
+			// but let's have it, to ensure we're closer to vanilla behavior.
+			&& DotProduct( pm->ps->velocity, trace.plane.normal ) < 0 )
+		{
+			PM_ClipVelocity( pm->ps->velocity, trace.plane.normal,
+				pm->ps->velocity, OVERCLIP );
+		}
+
 		// don't do landing time if we were just going down a slope
 		if ( pml.previous_velocity[2] < -200 ) {
 			// don't allow another jump for a little while

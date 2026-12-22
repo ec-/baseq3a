@@ -90,6 +90,12 @@ G_CVAR( g_proxMineTimeout, "g_proxMineTimeout", "20000", 0, 0, qfalse, qfalse )
 G_CVAR( g_smoothClients, "g_smoothClients", "1", 0, 0, qfalse, qfalse )
 G_CVAR( pmove_fixed, "pmove_fixed", "0", CVAR_SYSTEMINFO, 0, qfalse, qfalse )
 G_CVAR( pmove_msec, "pmove_msec", "8", CVAR_SYSTEMINFO, 0, qfalse, qfalse )
+// 0 - Force-disable the overbounce bug.
+//     Note that this will cause a bit of misprediction for vanilla clients.
+// 1 - Each player decides if they want the overbounce bug
+//     with `pmove_overbounce`.
+// 2 - Force-enable the overbounce bug (vanilla behavior).
+G_CVAR( g_overbounce, "g_overbounce", "1", CVAR_SYSTEMINFO, 0, qtrue, qfalse )
 
 G_CVAR( g_rotation, "g_rotation", "0", CVAR_ARCHIVE, 0, qfalse, qfalse )
 

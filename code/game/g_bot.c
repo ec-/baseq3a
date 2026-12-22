@@ -601,6 +601,8 @@ static void G_AddBot( const char *name, float skill, const char *team, int delay
 	Info_SetValueForKey( userinfo, "rate", "25000" );
 	Info_SetValueForKey( userinfo, "snaps", va( "%i", sv_fps.integer ) );
 	Info_SetValueForKey( userinfo, "skill", va("%1.2f", skill) );
+	// Use the default value for `pmove_overbounce`.
+	Info_SetValueForKey( userinfo, "pmove_overbounce", "0" );
 
 	if ( handicap[0] != '\0' ) {
 		Info_SetValueForKey( userinfo, "handicap", handicap );

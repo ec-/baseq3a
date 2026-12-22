@@ -624,6 +624,13 @@ qboolean ClientUserinfoChanged( int clientNum ) {
 		client->pers.predictItemPickup = qtrue;
 	}
 
+	s = Info_ValueForKey( userinfo, "pmove_overbounce" );
+	// Vanilla clients don't send it, and the overbounce bug
+	// is present in vanilla, so enable it by default.
+	// Also if we were to disable it for vanilla clients,
+	// they'd mispredict overbounces.
+	client->pers.pmove_overbounce = s[0] ? atoi( s ) != 0 : qtrue;
+
 	// set name
 	Q_strncpyz( oldname, client->pers.netname, sizeof( oldname ) );
 	s = Info_ValueForKey( userinfo, "name" );
