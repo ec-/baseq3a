@@ -147,11 +147,15 @@ void CG_ParseServerinfo( void ) {
 
 void CG_ParseSysteminfo( void ) {
 	const char	*info;
+	const char	*s;
 
 	info = CG_ConfigString( CS_SYSTEMINFO );
 
 	cgs.pmove_fixed = ( atoi( Info_ValueForKey( info, "pmove_fixed" ) ) ) ? qtrue : qfalse;
 	cgs.pmove_msec = atoi( Info_ValueForKey( info, "pmove_msec" ) );
+	s = Info_ValueForKey( info, "g_overbounce" );
+	// vanilla servers don't specify the value and always overbounce
+	cgs.g_overbounce = s[0] ? atoi( s ) : 2;
 	if ( cgs.pmove_msec < 8 ) {
 		cgs.pmove_msec = 8;
 	} else if ( cgs.pmove_msec > 33 ) {
