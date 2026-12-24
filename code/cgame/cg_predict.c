@@ -8,6 +8,8 @@
 #include "cg_local.h"
 
 static	pmove_t		cg_pmove;
+static	playerState_t	cg_preStepPs;	// the state before the latest predicted pmove step
+static	usercmd_t	cg_preStepCmd;	// the command that step was made with
 
 static	int			cg_numSolidEntities;
 static	centity_t	*cg_solidEntities[MAX_ENTITIES_IN_SNAPSHOT];
@@ -1145,6 +1147,8 @@ void CG_PredictPlayerState( void ) {
 		if ( cg_pmove.pmove_fixed ) {
 			cg_pmove.cmd.serverTime = ((cg_pmove.cmd.serverTime + cg_pmove.pmove_msec-1) / cg_pmove.pmove_msec) * cg_pmove.pmove_msec;
 		}
+		cg_preStepPs = *cg_pmove.ps;
+		cg_preStepCmd = cg_pmove.cmd;
 #if 0
 		if ( !cg_optimizePrediction.integer ) {
 			Pmove (&cg_pmove);
@@ -1212,4 +1216,50 @@ void CG_PredictPlayerState( void ) {
 			cg.eventSequence = cg.predictedPlayerState.eventSequence;
 		}
 	}
+}
+
+
+/*
+=================
+CG_SmoothPmoveFixed
+
+With `pmove_fixed` the predicted state only changes once per `pmove_msec`.
+Redo the latest step on a copy, but only up to the actual command time,
+and take just the origin, velocity and bobCycle from it. Only for drawing:
+the caller must restore the real values afterwards.
+=================
+*/
+void CG_SmoothPmoveFixed( void ) {
+	playerState_t	*real = &cg.predictedPlayerState;
+	playerState_t	ps = cg_preStepPs;
+	pmove_t			pm = cg_pmove;
+	usercmd_t		latestCmd;
+
+	if ( !cg_smoothPmoveFixed.integer || !cgs.pmove_fixed
+		|| cg.demoPlayback || ( cg.snap->ps.pm_flags & PMF_FOLLOW )
+		|| cg_nopredict.integer || cgs.synchronousClients
+		|| ( ( ps.eFlags ^ real->eFlags ) & EF_TELEPORT_BIT ) ) {
+		return;
+	}
+
+	trap_GetUserCmd( trap_GetCurrentCmdNumber(), &latestCmd );
+	// not `latestCmd` itself, otherwise we'd end up in a different place
+	// than the real step does, and jerk when the next one starts
+	pm.cmd = cg_preStepCmd;
+	pm.cmd.serverTime = latestCmd.serverTime;
+	if ( pm.cmd.serverTime < ps.commandTime || pm.cmd.serverTime >= real->commandTime ) {
+		return;
+	}
+
+	pm.ps = &ps;
+	Pmove( &pm );
+	CG_AdjustPositionForMover( ps.origin, ps.groundEntityNum, cg.physicsTime, cg.time,
+		ps.origin, ps.viewangles, ps.viewangles );
+	// `cg.stepChange` already compensates for a stair step that `ps` might not have reached yet
+	if ( ps.eventSequence != real->eventSequence && real->groundEntityNum != ENTITYNUM_NONE ) {
+		ps.origin[2] = real->origin[2];
+	}
+	VectorCopy( ps.origin, real->origin );
+	VectorCopy( ps.velocity, real->velocity );
+	real->bobCycle = ps.bobCycle;
 }
