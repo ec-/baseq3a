@@ -790,6 +790,8 @@ Generates and draws a game scene and status information at the given time.
 */
 void CG_DrawActiveFrame( int serverTime, stereoFrame_t stereoView, qboolean demoPlayback ) {
 	int		inwater;
+	vec3_t	realOrigin, realVelocity;
+	int		realBobCycle;
 
 	cg.time = serverTime;
 	cg.demoPlayback = demoPlayback;
@@ -829,6 +831,10 @@ void CG_DrawActiveFrame( int serverTime, stereoFrame_t stereoView, qboolean demo
 
 	// update cg.predictedPlayerState
 	CG_PredictPlayerState();
+	VectorCopy( cg.predictedPlayerState.origin, realOrigin );
+	VectorCopy( cg.predictedPlayerState.velocity, realVelocity );
+	realBobCycle = cg.predictedPlayerState.bobCycle;
+	CG_SmoothPmoveFixed();
 
 	// decide on third person view
 	cg.renderingThirdPerson = cg_thirdPerson.integer || (cg.snap->ps.stats[STAT_HEALTH] <= 0);
@@ -908,6 +914,9 @@ void CG_DrawActiveFrame( int serverTime, stereoFrame_t stereoView, qboolean demo
 
 	// actually issue the rendering calls
 	CG_DrawActive( stereoView );
+	VectorCopy( realOrigin, cg.predictedPlayerState.origin );
+	VectorCopy( realVelocity, cg.predictedPlayerState.velocity );
+	cg.predictedPlayerState.bobCycle = realBobCycle;
 
 	// this counter will be bumped for every valid scene we generate
 	cg.clientFrame++;
