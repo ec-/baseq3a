@@ -112,6 +112,9 @@ CG_CVAR( cg_timescaleFadeSpeed, "cg_timescaleFadeSpeed", "0", 0, NULL )
 CG_CVAR( cg_timescale, "timescale", "1", 0, NULL )
 CG_CVAR( cg_scorePlum, "cg_scorePlums", "1", CVAR_USERINFO | CVAR_ARCHIVE, NULL )
 CG_CVAR( cg_smoothClients, "cg_smoothClients", "0", CVAR_USERINFO | CVAR_ARCHIVE, NULL )
+CG_CVAR( pmove_overbounce, "pmove_overbounce", "0", CVAR_USERINFO | CVAR_ARCHIVE,
+	"When 0, disables the famous overbounce bug for self. "
+	"Only has effect when `g_overbounce 1`." )
 CG_CVAR( cg_cameraMode, "com_cameraMode", "0", CVAR_CHEAT, NULL )
 CG_CVAR( cg_noTaunt, "cg_noTaunt", "0", CVAR_ARCHIVE, NULL )
 CG_CVAR( cg_noProjectileTrail, "cg_noProjectileTrail", "0", CVAR_ARCHIVE, NULL )

@@ -9,6 +9,7 @@ Unofficial Quake III Arena gamecode patch
  * floatfix
  * fixed vote system
  * fixed spawn system
+ * fixed overbounce bug (can re-enable with `pmove_overbounce 1` or `g_overbounce 2`)
  * fixed in-game crosshair proportions
  * fixed UI mouse sensitivity for high-resolution
  * fixed not being able to gib after match end (right before showing the scores)

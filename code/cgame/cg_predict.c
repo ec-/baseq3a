@@ -977,6 +977,8 @@ void CG_PredictPlayerState( void ) {
 
 	cg_pmove.pmove_fixed = cgs.pmove_fixed;
 	cg_pmove.pmove_msec = cgs.pmove_msec;
+	cg_pmove.pmove_overbounce_bug = cgs.g_overbounce > 1
+		|| ( cgs.g_overbounce == 1 && pmove_overbounce.integer );
 
 	// Like the comments described above, a player's state is entirely
 	// re-predicted from the last valid snapshot every client frame, which
