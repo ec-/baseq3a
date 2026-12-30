@@ -58,6 +58,9 @@ CG_CVAR( cg_debugAnim, "cg_debuganim", "0", CVAR_CHEAT, NULL )
 CG_CVAR( cg_debugPosition, "cg_debugposition", "0", CVAR_CHEAT, NULL )
 CG_CVAR( cg_debugEvents, "cg_debugevents", "0", CVAR_CHEAT, NULL )
 CG_CVAR( cg_errorDecay, "cg_errordecay", "100", 0, NULL )
+CG_CVAR( cg_smoothPmoveFixed, "cg_smoothPmoveFixed", "1", CVAR_ARCHIVE,
+	"Smooth out own movement on servers with `pmove_fixed 1`. "
+	"Purely visual, does not affect the physics." )
 CG_CVAR( cg_nopredict, "cg_nopredict", "0", 0, NULL )
 CG_CVAR( cg_noPlayerAnims, "cg_noplayeranims", "0", CVAR_CHEAT, NULL )
 CG_CVAR( cg_showmiss, "cg_showmiss", "0", 0, NULL )
